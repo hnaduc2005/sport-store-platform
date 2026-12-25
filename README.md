@@ -1,166 +1,155 @@
-# Sport Store Platform
+<div align="center">
 
-Khung dự án full-stack website bán đồ thể thao, gồm:
+<img src="./docs/images/banner.jpg" alt="T3Sport — Sport Store Platform Banner" width="100%" />
 
-- Frontend: Next.js App Router, TypeScript, Tailwind CSS
-- Backend: NestJS, TypeScript
-- Database: PostgreSQL Neon
-- ORM: Prisma
-- Monorepo: `frontend` và `backend`
+# T3Sport — Sport Store Platform
 
-> Đây là skeleton ban đầu. Auth, phân quyền, thanh toán, upload ảnh và logic nghiệp vụ chi tiết được để lại dưới dạng điểm mở rộng.
+**Full-stack sports e-commerce monorepo with storefront, cart & checkout, order tracking, and an admin analytics dashboard.**
 
-## Cấu trúc
+[![Live Demo](https://img.shields.io/badge/Live_Demo-t3sport--store.vercel.app-f97316?style=for-the-badge&logo=vercel&logoColor=white)](https://t3sport-store.vercel.app/)
+[![Next.js](https://img.shields.io/badge/Next.js_14-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![NestJS](https://img.shields.io/badge/NestJS_10-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)](https://nestjs.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL_Neon-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://neon.tech/)
+[![Prisma](https://img.shields.io/badge/Prisma_ORM-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
+
+[Live Demo](https://t3sport-store.vercel.app/) · [Tech Stack](#tech-stack) · [Features](#features) · [Getting Started](#getting-started) · [Project Structure](#project-structure)
+
+</div>
+
+---
+
+## Preview
+
+<div align="center">
+  <img src="./docs/images/storefront.jpg" alt="T3Sport Storefront UI Preview" width="100%" />
+</div>
+
+---
+
+## Overview
+
+**Sport Store Platform (`T3Sport`)** is a full-stack e-commerce web application built as a team monorepo (`frontend` + `backend`). It provides an end-to-end shopping experience for sports footwear, apparel, and equipment, paired with a dedicated admin portal for managing products, inventory, orders, promotions, and revenue reports.
+
+When the backend API is offline, the storefront and dashboard pages also include built-in demo fallback data (`frontend/src/lib/mock-data.ts`) so the UI remains browsable for quick local previews.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS |
+| **Backend** | NestJS 10, Express, TypeScript, Class Validator / Transformer |
+| **Database & ORM** | PostgreSQL (Neon), Prisma ORM (`url` + `directUrl` pooling) |
+| **File Upload & Mail** | Multer (static `/uploads` serving), Nodemailer (SMTP notifications) |
+| **Monorepo Tooling** | npm / pnpm workspaces, Concurrently |
+
+---
+
+## Features
+
+### Storefront (`frontend`)
+- **Catalog & Filtering (`/`, `/products`, `/products/[slug]`):** Browse by sport category, brand, price range, sale status, keyword search, and sorting (`newest`, `price-asc`, `price-desc`, `best-selling`).
+- **Shopping Cart & Checkout (`/cart`, `/checkout`, `/orders`):** Persistent cart state, coupon support, order placement, and customer order tracking.
+- **Account & Engagement (`/login`, `/register`, `/forgot-password`, `/reset-password`, `/profile`, `/contact`):** Authentication flows, user profile, product reviews, and customer inquiries.
+
+### Admin Portal (`/admin/*`)
+- **Analytics Dashboard (`/admin/dashboard`, `/admin/reports`):** Revenue series (daily/monthly), order summary, top-selling products, pending orders, and customer feedback indicators.
+- **Catalog & Operations (`/admin/products`, `/admin/categories`, `/admin/brands`, `/admin/orders`, `/admin/coupons`, `/admin/users`, `/admin/reviews`, `/admin/feedback`):** Full management views with image upload integration.
+
+### Backend API (`backend/src/modules`)
+Global prefix: `/api` across **13 modular domains**:
+`auth` · `users` · `products` · `categories` · `brands` · `cart` · `orders` · `coupons` · `reviews` · `favorites` · `media` · `reports` · `contacts`
+
+**Prisma Schema Models (`backend/prisma/schema.prisma`):**
+`User` · `Category` · `Brand` · `Product` · `ProductVariant` · `Cart` · `CartItem` · `Order` · `OrderItem` · `Coupon` · `Review` · `Favorite` · `ContactFeedback`
+
+---
+
+## Project Structure
 
 ```text
 sport-store-platform/
-  frontend/
-    src/app/
-    src/components/
-    src/lib/api.ts
-  backend/
-    prisma/schema.prisma
-    prisma/seed.ts
-    src/prisma/
-    src/modules/
-  .env.example
-  package.json
+├── docs/
+│   └── images/                  # README banner & storefront preview
+├── frontend/
+│   ├── public/images/products/  # Local product image assets
+│   └── src/
+│       ├── app/                 # Storefront pages & /admin/* routes
+│       ├── components/          # Reusable UI cards, header, admin shell
+│       └── lib/                 # API client (apiFetch/apiUpload), formatters, mock data
+├── backend/
+│   ├── prisma/
+│   │   ├── schema.prisma        # PostgreSQL + directUrl Prisma schema
+│   │   └── seed.ts              # Sample categories, brands, products & demo data
+│   └── src/
+│       ├── main.ts              # NestJS bootstrap (/api prefix, CORS, /uploads static)
+│       └── modules/             # 13 REST API feature modules
+├── package.json                 # Monorepo scripts (dev, build, prisma:*)
+└── pnpm-workspace.yaml
 ```
 
-## Backend modules
+---
 
-Backend đã có các module:
+## Getting Started
 
-`auth`, `users`, `products`, `categories`, `brands`, `cart`, `orders`, `coupons`, `reviews`, `favorites`, `reports`.
+### Prerequisites
+- **Node.js** 20+ and **npm** 9+
+- **PostgreSQL** database (e.g. [Neon](https://neon.tech/) or local Docker PostgreSQL)
 
-API dùng global prefix:
-
-```text
-http://localhost:3001/api
-```
-
-CORS mặc định cho frontend:
-
-```text
-http://localhost:3000
-```
-
-## Frontend pages
-
-Frontend đã có các route:
-
-- `/`
-- `/products`
-- `/products/[slug]`
-- `/cart`
-- `/checkout`
-- `/login`
-- `/register`
-- `/profile`
-- `/orders`
-- `/admin/dashboard`
-- `/admin/products`
-- `/admin/categories`
-- `/admin/brands`
-- `/admin/orders`
-- `/admin/users`
-- `/admin/reports`
-
-Frontend gọi API qua `frontend/src/lib/api.ts` và biến môi trường:
-
-```text
-NEXT_PUBLIC_API_URL=http://localhost:3001/api
-```
-
-## Cài đặt
-
-Yêu cầu:
-
-- Node.js 20+
-- npm 9+
-- PostgreSQL Neon database
-
-Cài dependencies từ thư mục gốc:
+### 1. Install Dependencies
 
 ```bash
 npm install
 ```
 
-## Kết nối Neon
+### 2. Configure Environment Variables
 
-1. Tạo project trên Neon.
-2. Tạo database, ví dụ `sport_store`.
-3. Copy connection string dạng pooled hoặc direct.
-4. Tạo file env cho backend:
-
-```bash
-cp backend/.env.example backend/.env
-```
-
-5. Cập nhật `backend/.env`:
+Create `backend/.env` from `backend/.env.example`:
 
 ```env
 DATABASE_URL="postgresql://USER:PASSWORD@HOST.neon.tech/sport_store?sslmode=require"
+DIRECT_DATABASE_URL="postgresql://USER:PASSWORD@HOST.neon.tech/sport_store?sslmode=require"
 FRONTEND_URL="http://localhost:3000"
 JWT_SECRET="change-me"
 PORT=3001
+
+# Optional SMTP email notifications
+SMTP_HOST="smtp.gmail.com"
+SMTP_PORT="465"
+SMTP_SECURE="true"
+SMTP_USER="your_gmail@gmail.com"
+SMTP_PASS="your_app_password_here"
 ```
 
-6. Tạo file env cho frontend:
-
-```bash
-cp frontend/.env.local.example frontend/.env.local
-```
-
-7. Cập nhật `frontend/.env.local`:
+Create `frontend/.env.local` from `frontend/.env.local.example`:
 
 ```env
 NEXT_PUBLIC_API_URL="http://localhost:3001/api"
 ```
 
-## Prisma
-
-Generate Prisma Client:
+### 3. Setup Database (Prisma)
 
 ```bash
 npm run prisma:generate
-```
-
-Chạy migration:
-
-```bash
 npm run prisma:migrate
-```
-
-Seed dữ liệu mẫu:
-
-```bash
 npm run prisma:seed
 ```
 
-Schema hiện có các model:
-
-`User`, `Category`, `Brand`, `Product`, `ProductVariant`, `Cart`, `CartItem`, `Order`, `OrderItem`, `Coupon`, `Review`, `Favorite`.
-
-## Chạy dự án
-
-Chạy frontend và backend cùng lúc:
+### 4. Run Locally
 
 ```bash
+# Run both frontend (http://localhost:3000) and backend (http://localhost:3001/api)
 npm run dev
-```
 
-Hoặc chạy riêng:
-
-```bash
+# Or run each workspace individually
 npm run dev:frontend
 npm run dev:backend
 ```
 
-URL mặc định:
+### 5. Production Build
 
-- Frontend: `http://localhost:3000`
-- Backend: `http://localhost:3001/api`
-
-- Thêm phân trang, tìm kiếm, upload ảnh sản phẩm và checkout flow.
-
+```bash
+npm run build
+```
