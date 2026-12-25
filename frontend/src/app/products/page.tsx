@@ -3,7 +3,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ProductCard } from '@/components/product-card';
 import { apiFetch, queryString } from '@/lib/api';
-import type { Brand, Category, Product } from '@/lib/mock-data';
+import {
+  brands as fallbackBrands,
+  categories as fallbackCategories,
+  products as fallbackProducts,
+  type Brand,
+  type Category,
+  type Product,
+} from '@/lib/mock-data';
 import { effectivePrice, entitySlug } from '@/lib/format';
 
 function ProductSkeleton() {
@@ -66,7 +73,11 @@ export default function ProductsPage() {
           setBrands(apiBrands.filter(b => b.isActive !== false));
         }
       } catch {
-        if (active) { setProducts([]); setCategories([]); setBrands([]); setError('Không tải được sản phẩm từ API.'); }
+        if (active) {
+          setProducts(fallbackProducts);
+          setCategories(fallbackCategories);
+          setBrands(fallbackBrands);
+        }
       } finally { if (active) setLoading(false); }
     }
     load();

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { averageRating, entityName, formatDate, money, productImage, salePercent } from '@/lib/format';
-import type { Product } from '@/lib/mock-data';
+import { products as fallbackProducts, type Product } from '@/lib/mock-data';
 import { addToCart, getSession } from '@/lib/store';
 
 type ProductDetailPageProps = { params: { slug: string } };
@@ -55,7 +55,16 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
     setLoading(true); setError(''); setCartMsg(''); setActiveImg(0);
     apiFetch<Product>(`/products/${params.slug}`)
       .then(data => { if (active) { setProduct(data); setQuantity(1); } })
-      .catch(() => { if (active) { setProduct(null); setError('Không tải được sản phẩm hoặc sản phẩm không còn hoạt động.'); } })
+      .catch(() => {
+        if (!active) return;
+        const local = fallbackProducts.find(item => item.slug === params.slug) ?? null;
+        setProduct(local);
+        if (local) {
+          setQuantity(1);
+        } else {
+          setError('Không tải được sản phẩm hoặc sản phẩm không còn hoạt động.');
+        }
+      })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [params.slug]);

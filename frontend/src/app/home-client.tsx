@@ -4,7 +4,12 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { ProductCard } from '@/components/product-card';
 import { apiFetch } from '@/lib/api';
-import type { Category, Product } from '@/lib/mock-data';
+import {
+  categories as fallbackCategories,
+  products as fallbackProducts,
+  type Category,
+  type Product,
+} from '@/lib/mock-data';
 
 /* ── Static benefit items ── */
 const benefits = [
@@ -95,9 +100,12 @@ export function HomeClientPage() {
         setCategories(categoryData.filter(c => c.isActive !== false));
       } catch {
         if (!active) return;
-        setFeaturedProducts([]);
-        setCategories([]);
-        setError('Không tải được dữ liệu. Vui lòng kiểm tra backend.');
+        setFeaturedProducts(
+          [...fallbackProducts]
+            .sort((a, b) => (b.sold ?? 0) - (a.sold ?? 0))
+            .slice(0, 8),
+        );
+        setCategories(fallbackCategories);
       } finally {
         if (active) setLoading(false);
       }

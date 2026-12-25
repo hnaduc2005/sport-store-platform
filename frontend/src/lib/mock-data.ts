@@ -208,7 +208,7 @@ export const products: Product[] = [
     salePrice: null,
     stock: 74,
     sold: 188,
-    images: ['https://images.unsplash.com/photo-1506629905607-d9e297d58c9f?auto=format&fit=crop&w=900&q=80'],
+    images: ['/images/products/gym-shorts.jpg'],
     category: categories[1],
     brand: brands[4],
   },
